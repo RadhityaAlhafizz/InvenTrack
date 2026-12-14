@@ -17,9 +17,11 @@ Including another URLconf
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from notes.views import NoteViewSet
+from master.views import ProductViewSet
 
 router = DefaultRouter()
 router.register("notes", NoteViewSet)
+router.register("products", ProductViewSet)
 
 urlpatterns = [
     path("api/", include(router.urls)),
