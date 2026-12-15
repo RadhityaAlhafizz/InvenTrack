@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "accounts",
     "notes",
     "master",
+    "purchasing",
 ]
 
 MIDDLEWARE = [
