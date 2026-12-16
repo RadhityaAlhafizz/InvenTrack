@@ -19,6 +19,7 @@ from rest_framework.routers import DefaultRouter
 from notes.views import NoteViewSet
 from master.views import ProductViewSet, SupplierViewSet, CustomerViewSet
 from purchasing.views import PurchaseViewSet
+from sales.views import SaleViewSet
 
 router = DefaultRouter()
 router.register("notes", NoteViewSet)
@@ -26,6 +27,7 @@ router.register("products", ProductViewSet)
 router.register("suppliers", SupplierViewSet)
 router.register("customers", CustomerViewSet)
 router.register("purchases", PurchaseViewSet)
+router.register("sales", SaleViewSet)
 
 urlpatterns = [
     path("api/", include(router.urls)),
