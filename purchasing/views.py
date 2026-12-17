@@ -4,6 +4,7 @@ from rest_framework import mixins, viewsets
 from master.models import Product
 from .models import Purchase
 from .serializers import PurchaseSerializer
+from accounts.permissions import IsGudang
 
 class PurchaseViewSet(
     mixins.CreateModelMixin,
@@ -11,6 +12,8 @@ class PurchaseViewSet(
     mixins.RetrieveModelMixin,
     viewsets.GenericViewSet,
 ):
+    permission_classes = [IsGudang]
+    
     queryset = Purchase.objects.all().order_by("-created_at")
     serializer_class = PurchaseSerializer
 

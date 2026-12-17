@@ -16,6 +16,8 @@ Including another URLconf
 """
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+from django.contrib import admin
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from notes.views import NoteViewSet
 from master.views import ProductViewSet, SupplierViewSet, CustomerViewSet
 from purchasing.views import PurchaseViewSet
@@ -30,5 +32,9 @@ router.register("purchases", PurchaseViewSet)
 router.register("sales", SaleViewSet)
 
 urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/auth/login/", TokenObtainPairView.as_view()),
+    path("api/auth/refresh/", TokenRefreshView.as_view()),
+    path("api-auth/", include("rest_framework.urls")),
     path("api/", include(router.urls)),
 ]

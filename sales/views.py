@@ -5,6 +5,7 @@ from rest_framework.exceptions import ValidationError
 from master.models import Product
 from .models import Sale
 from .serializers import SaleSerializer
+from accounts.permissions import IsSales
 # Create your views here.
 
 class SaleViewSet(
@@ -13,10 +14,10 @@ class SaleViewSet(
     mixins.RetrieveModelMixin,
     viewsets.GenericViewSet,
 ):
+    permission_classes = [IsSales]
+
     queryset = Sale.objects.all(). order_by("-created_at")
     serializer_class = SaleSerializer
-
-
     @transaction.atomic
     def perform_create(self, serializer):
         quantity = serializer.validated_data["quantity"]
