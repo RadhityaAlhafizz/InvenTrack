@@ -6,7 +6,7 @@ def _role(request):
         return None
     return "admin" if user.is_superuser else user.role
 
-class isAdmin(BasePermission):
+class IsAdmin(BasePermission):
     def has_permission(self, request, view):
         return _role(request) == "admin"
 
