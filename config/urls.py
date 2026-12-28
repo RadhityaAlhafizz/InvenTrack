@@ -23,6 +23,7 @@ from master.views import ProductViewSet, SupplierViewSet, CustomerViewSet
 from purchasing.views import PurchaseViewSet
 from sales.views import SaleViewSet
 from reports.views import StockReportView, SummaryReportView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 router = DefaultRouter()
 router.register("notes", NoteViewSet)
@@ -39,6 +40,8 @@ urlpatterns = [
     path("api-auth/", include("rest_framework.urls")),
     path("api/reports/stock/", StockReportView.as_view()),
     path("api/reports/summary/", SummaryReportView.as_view()),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/", include(router.urls)),
     
 ]

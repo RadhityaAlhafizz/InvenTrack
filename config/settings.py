@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "purchasing",
     "sales",
     "reports",
+    "drf_spectacular",
 ]
 
 MIDDLEWARE = [
@@ -147,4 +148,11 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "ERP API",
+    "DESCRIPTION": "REST API ERP meliputi data master, pembelian, penjualan, stok, dan laporan.",
+    "VERSION": "1.0.0",
 }
